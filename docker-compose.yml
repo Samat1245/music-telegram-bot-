@@ -1,0 +1,10 @@
+services:
+  music-bot:
+    build: .
+    container_name: telegram-music-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./music:/app/music
+      - ./catalog.json:/app/catalog.json:ro
